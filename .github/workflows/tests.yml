@@ -51,7 +51,7 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Run Address Geocoder integration tests
-        run: python -m pytest -v test_address_geocoder_openstreetmap_nominatim_public_search_api_free_form_query.py
+        run: python -m pytest -v test_geocoder.py
 
       - name: Run full workflow
         run: python main.py --auto-approve
