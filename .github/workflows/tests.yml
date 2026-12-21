@@ -5,6 +5,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 13 * * 1"   # every Monday: also runs the live tests
 
 permissions:
   contents: read
@@ -33,7 +35,7 @@ jobs:
 
   integration-tests:
     name: Live API integration tests
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
 
     steps:
@@ -54,4 +56,6 @@ jobs:
         run: python -m pytest -v test_geocoder.py
 
       - name: Run full workflow
+        env:
+          PLAN_WRITER: template   # no language model on the GitHub runner
         run: python main.py --auto-approve

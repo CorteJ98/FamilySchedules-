@@ -3,7 +3,7 @@
 
 from components.common import distance_km
 from components.free_time_finder import find_free_slots
-from components.plan_writer import write_plan
+from components.plan_writer import write_plan_template
 
 
 def test_find_free_slots_subtracts_busy_blocks():
@@ -43,7 +43,7 @@ def test_plan_writer_includes_selected_activity():
         "activity_minutes": 30,
     }]
 
-    plan = write_plan(survey, options)
+    plan = write_plan_template(survey, options)
 
     assert "Monday: Play at Sample Playground (playground)" in plan
     assert "Play from 10:10 to 10:40 (30 minutes)." in plan
