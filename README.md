@@ -127,7 +127,7 @@ Settings (environment variables), all optional:
 
 Gemma only receives the child's age and the ranked outings, never the address or family name. Its answer must name every day, place and time and must not contain words such as weight or calories; if it does not pass, or Gemma is not running, the template is used.
 
-**Observed with a real model:** [Worked well seemed to run quick and smooth.]
+**Observed with a real model:** I ran it with Gemma 3 4B on my MacBook Air through Ollama. It ran quickly and smoothly, and the plan used the language model's wording.
 
 ## Running the tests
 
